@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: cinema123
+      MYSQL_DATABASE: cinema_tickets
+      MYSQL_ROOT_HOST: '%'
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+      - ./sql/auth_schema.sql:/docker-entrypoint-initdb.d/03-auth.sql
+      - ./sql/04-seats.sql:/docker-entrypoint-initdb.d/04-seats.sql
+      - db_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcinema123"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  server:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      DOCKER_ENV: "true"
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: cinema_tickets
+      DB_USER: root
+      DB_PASSWORD: cinema123
+      JWT_SECRET: docker-cinema-secret-key-change-in-production
+      MEMBER_DISCOUNT: 0.15
+      FLASK_PORT: 5000
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  db_data:
