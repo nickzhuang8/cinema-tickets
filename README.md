@@ -43,7 +43,7 @@ A production-ready cinema ticket booking application with concurrent seat select
 ### Run Locally (One Command)
 
 ```bash
-git clone https://github.com/yourusername/cinema-tickets.git
+git clone https://github.com/nickzhuang8/cinema-tickets.git
 cd cinema-tickets
 docker-compose up --build
 ```
