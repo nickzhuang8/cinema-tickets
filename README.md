@@ -270,17 +270,13 @@ For local development setup (without Docker), see [DEVELOPMENT.md](./DEVELOPMENT
 
 We welcome contributions! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
-## 📸 Screenshots
-
-(Add 4-5 screenshots of key pages: home, seat selection, admin panel, booking confirmation)
-
 ## 📄 License
 
 This project is licensed under the MIT License - see [LICENSE](./LICENSE) file for details.
 
 ## 👤 Author
 
-Your Name - [GitHub](https://github.com/yourusername) | [Portfolio](https://yourportfolio.com)
+Nicholas Huang - [GitHub](https://github.com/nickzhuang8)
 
 ## 🙏 Acknowledgments
 
