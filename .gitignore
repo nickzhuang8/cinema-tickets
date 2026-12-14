@@ -8,3 +8,5 @@ logs/
 .idea/
 .vscode/
 venv/
+login.json
+update_admin.sql

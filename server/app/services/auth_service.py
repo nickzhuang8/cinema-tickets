@@ -2,25 +2,21 @@ import jwt
 import os
 import hashlib
 import hmac
+from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timedelta
 from app.db import get_connection
 
 
 def hash_password(password):
-    """Hash password using SHA-256 with salt."""
-    salt = os.urandom(16)
-    pwd_hash = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 100000)
-    return salt.hex() + ':' + pwd_hash.hex()
+    """Hash password using Werkzeug (scrypt), the same format as the seed data."""
+    return generate_password_hash(password)
 
 
 def verify_password(password, stored_hash):
-    """Verify password against stored hash."""
+    """Verify password against a Werkzeug hash."""
     try:
-        salt_hex, hash_hex = stored_hash.split(':')
-        salt = bytes.fromhex(salt_hex)
-        pwd_hash = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 100000)
-        return hmac.compare_digest(pwd_hash.hex(), hash_hex)
-    except (ValueError, AttributeError):
+        return check_password_hash(stored_hash, password)
+    except (ValueError, TypeError, AttributeError):
         return False
 
 
